@@ -1,0 +1,77 @@
+name: Autograding Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  checks: write
+  contents: read
+
+jobs:
+  autograding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out submission
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install "pytest>=8,<10"
+
+      - name: Test placeholder types
+        id: types
+        uses: cs-plus-plus/autograding-command-grader@v1
+        continue-on-error: true
+        with:
+          test-name: All placeholder types
+          command: python -m pytest -v test_file_i_make.py::test_all_placeholder_types
+          timeout: 2
+          max-score: 25
+
+      - name: Test repeated placeholders
+        id: repeats
+        uses: cs-plus-plus/autograding-command-grader@v1
+        continue-on-error: true
+        with:
+          test-name: Repeated placeholders
+          command: python -m pytest -v test_file_i_make.py::test_repeated_placeholders
+          timeout: 2
+          max-score: 25
+
+      - name: Test story order and formatting
+        id: order
+        uses: cs-plus-plus/autograding-command-grader@v1
+        continue-on-error: true
+        with:
+          test-name: Story order and formatting
+          command: python -m pytest -v test_file_i_make.py::test_story_order_and_formatting
+          timeout: 2
+          max-score: 25
+
+      - name: Test story without placeholders
+        id: unchanged
+        uses: cs-plus-plus/autograding-command-grader@v1
+        continue-on-error: true
+        with:
+          test-name: Story without placeholders
+          command: python -m pytest -v test_file_i_make.py::test_no_placeholders
+          timeout: 2
+          max-score: 25
+
+      - name: Report grade
+        if: ${{ always() && (steps.types.outputs.result != '' || steps.repeats.outputs.result != '' || steps.order.outputs.result != '' || steps.unchanged.outputs.result != '') }}
+        uses: cs-plus-plus/autograding-grading-reporter@v1
+        env:
+          TYPES_RESULTS: ${{ steps.types.outputs.result }}
+          REPEATS_RESULTS: ${{ steps.repeats.outputs.result }}
+          ORDER_RESULTS: ${{ steps.order.outputs.result }}
+          UNCHANGED_RESULTS: ${{ steps.unchanged.outputs.result }}
+        with:
+          runners: types,repeats,order,unchanged
