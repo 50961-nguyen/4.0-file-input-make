@@ -30,8 +30,8 @@ jobs:
         uses: cs-plus-plus/autograding-command-grader@v1
         continue-on-error: true
         with:
-          test-name: All placeholder types
-          command: python -m pytest -v test_file_i_make.py::test_all_placeholder_types
+          test-name: Regular placeholder types
+          command: python -m pytest -v test_file_i_make.py::test_regular_placeholder_types
           timeout: 2
           max-score: 25
 
@@ -40,8 +40,8 @@ jobs:
         uses: cs-plus-plus/autograding-command-grader@v1
         continue-on-error: true
         with:
-          test-name: Repeated placeholders
-          command: python -m pytest -v test_file_i_make.py::test_repeated_placeholders
+          test-name: Regular repeated placeholders
+          command: python -m pytest -v test_file_i_make.py::test_regular_repeated_placeholders
           timeout: 2
           max-score: 25
 
@@ -50,8 +50,8 @@ jobs:
         uses: cs-plus-plus/autograding-command-grader@v1
         continue-on-error: true
         with:
-          test-name: Story order and formatting
-          command: python -m pytest -v test_file_i_make.py::test_story_order_and_formatting
+          test-name: Regular story order and formatting
+          command: python -m pytest -v test_file_i_make.py::test_regular_story_order_and_formatting
           timeout: 2
           max-score: 25
 
